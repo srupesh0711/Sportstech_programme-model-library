@@ -66,16 +66,18 @@ public class TrainingProgrammeScheduleWeek extends AuditEntity {
 	private Double totalDuration;
 
 	public Long getTotalNumberOfWorkouts() {
-		return getDays().stream().filter(d -> d.getRestDay() != true).flatMap(d -> d.getTimeSlots().stream()).count();
+		return getDays().stream().filter(d -> d.getRestDay() != true && Objects.nonNull(d))
+				.flatMap(d -> d.getTimeSlots().stream()).count();
 	}
 
 	public Long getTotalDuration() {
-		List<TrainingProgrammeScheduleTimeSlot> timeSlots = getDays().stream().filter(day -> !day.getRestDay())
-				.flatMap(day -> day.getTimeSlots().stream().filter(ts -> "WORKOUT".equals(ts.getActivityType())))
+		List<TrainingProgrammeScheduleTimeSlot> timeSlots = getDays().stream()
+				.filter(day -> !day.getRestDay() && Objects.nonNull(day)).flatMap(day -> day.getTimeSlots().stream()
+						.filter(ts -> "WORKOUT".equals(ts.getActivityType()) && Objects.nonNull(ts)))
 				.collect(Collectors.toList());
 
-		Long durationInSeconds = timeSlots.stream().map(ts -> ts.getWorkout()).filter(Objects::nonNull)
-				.map(workout -> workout.getDuration()).mapToLong(Long::longValue).sum();
+		Long durationInSeconds = timeSlots.stream().filter(Objects::nonNull).map(ts -> ts.getWorkout())
+				.filter(Objects::nonNull).map(workout -> workout.getDuration()).mapToLong(Long::longValue).sum();
 
 		return durationInSeconds;
 	}

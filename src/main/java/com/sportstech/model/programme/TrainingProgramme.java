@@ -3,6 +3,7 @@ package com.sportstech.model.programme;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -21,7 +22,9 @@ import com.sportstech.model.equipment.EquipmentSubcategory;
 import com.sportstech.model.programme.view.TrainingProgrammeStatsView;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -122,6 +125,20 @@ public class TrainingProgramme extends AuditEntity {
 	@JsonView(value = { Views.CmsSummarized.class })
 	private TrainingProgrammeStatsView trainingProgrammeStats;
 
+	@Builder.Default
+	@ElementCollection(fetch = FetchType.LAZY, targetClass = String.class)
+	@CollectionTable(name = "training_programme_supported_content_access_type", joinColumns = @JoinColumn(name = "training_programme_id"))
+	@Column(name = "content_access_type")
+	@JsonView(value = { Views.Base.class })
+	@Patchable
+	private List<String> contentAccessTypes = new ArrayList<>();
+
+	@Builder.Default
+	@Column(name = "content_access_level")
+	@JsonView(value = { Views.Base.class })
+	@Patchable
+	private Long contentAccessLevel = 0L;
+
 	@Embedded
 	@JsonView(value = { Views.CmsSummarized.class })
 	private TrainingProgrammeAnalytics analytics;
@@ -172,8 +189,8 @@ public class TrainingProgramme extends AuditEntity {
 	}
 
 	public EquipmentCategory getCategory() {
-		EquipmentSubcategory subCategory = getSubCategory().stream().findFirst().get();
-		return subCategory.getCategory();
+		EquipmentSubcategory subCategory = getSubCategory().stream().filter(Objects::nonNull).findFirst().orElse(null);
+		return subCategory != null ? subCategory.getCategory() : null;
 	}
 
 }

@@ -20,17 +20,17 @@ public class TrainingProgrammeAnalytics {
 	@Column(name = "started_count")
 	@Builder.Default
 	@JsonView(value = { Views.CmsSummarized.class })
-	private Long startedCount = 0l;
+	private Long startedCount = 0L;
 
 	@Column(name = "completed_count")
 	@Builder.Default
 	@JsonView(value = { Views.CmsSummarized.class })
-	private Long completedCount = 0l;
+	private Long completedCount = 0L;
 
 	@Column(name = "cancelled_count")
 	@Builder.Default
 	@JsonView(value = { Views.CmsSummarized.class })
-	private Long cancelledCount = 0l;
+	private Long cancelledCount = 0L;
 
 	@JsonView(value = { Views.CmsSummarized.class })
 	private Long getActiveCount() {
