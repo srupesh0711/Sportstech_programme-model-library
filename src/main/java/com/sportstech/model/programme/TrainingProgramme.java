@@ -163,6 +163,20 @@ public class TrainingProgramme extends AuditEntity {
 	@JsonView(value = { Views.AppSummarized.class })
 	private EquipmentCategory category;
 
+	@Column(name = "status")
+	@JsonView(value = { Views.Base.class })
+	@Patchable
+	private String status;
+
+	@Column(name = "type")
+	@JsonView(value = { Views.Base.class })
+	@Patchable
+	private String type;
+
+	@Column(name = "user_id")
+	@JsonView(value = { Views.Base.class })
+	private Long userId;
+
 	public String getTitle() {
 		AuthUtil authUtil = BeanHandler.getBean(AuthUtil.class);
 		Translation translated = getTitleTranslations().stream()
