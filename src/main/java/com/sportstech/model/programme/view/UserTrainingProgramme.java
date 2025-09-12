@@ -110,6 +110,15 @@ public class UserTrainingProgramme extends AuditEntity {
 	@Column(name = "programme_id")
 	private Long trainingProgrammeId;
 
+	@Builder.Default
+	@Column(name = "discontinued")
+	@JsonView(value = { Views.Base.class })
+	private boolean discontinued = false;
+
+	@Column(name = "replacement_id")
+	@JsonView(value = { Views.Base.class })
+	private Long replacementId;
+
 	@Transient
 	@JsonView(value = { Views.Base.class })
 	private String title;
