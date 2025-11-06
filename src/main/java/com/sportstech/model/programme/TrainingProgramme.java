@@ -187,12 +187,12 @@ public class TrainingProgramme extends AuditEntity {
 	@JsonView(value = { Views.Base.class })
 	@Patchable
 	private Long replacementId;
-	
+
 	@Column(name = "fitness_goal")
 	@JsonView(value = { Views.Base.class })
 	@Patchable
 	private String fitnessGoal;
-	
+
 	@Column(name = "workout_per_week")
 	@JsonView(value = { Views.Base.class })
 	@Patchable
