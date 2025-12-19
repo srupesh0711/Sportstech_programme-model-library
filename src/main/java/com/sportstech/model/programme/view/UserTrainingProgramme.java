@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonView;
 import com.sportstech.config.common.BeanHandler;
 import com.sportstech.config.jsonview.Views;
@@ -105,6 +106,7 @@ public class UserTrainingProgramme extends AuditEntity {
 
 	@ManyToOne
 	@JoinColumn(name = "user_id")
+	@JsonIgnore
 	private User user;
 
 	@Column(name = "programme_id")
@@ -118,6 +120,19 @@ public class UserTrainingProgramme extends AuditEntity {
 	@Column(name = "replacement_id")
 	@JsonView(value = { Views.Base.class })
 	private Long replacementId;
+
+	@Column(name = "type")
+	@JsonView(value = { Views.Base.class })
+	private String type;
+
+	@Column(name = "is_week_feedback_pending")
+	@Builder.Default
+	@JsonView(value = { Views.Base.class })
+	private Boolean isWeekFeedbackPending = false;
+
+	@Column(name = "pending_feedback_workout_id")
+	@JsonView(value = { Views.Base.class })
+	private Long pendingFeedbackWorkoutId;
 
 	@Transient
 	@JsonView(value = { Views.Base.class })
@@ -196,8 +211,7 @@ public class UserTrainingProgramme extends AuditEntity {
 	}
 
 	public EquipmentCategory getCategory() {
-		EquipmentSubcategory subCategory = getSubCategory().stream().findFirst().get();
-		return subCategory.getCategory();
+		return getSubCategory().stream().findFirst().map(EquipmentSubcategory::getCategory).orElse(null);
 	}
 
 }

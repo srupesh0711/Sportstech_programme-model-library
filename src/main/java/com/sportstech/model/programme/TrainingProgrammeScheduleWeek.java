@@ -65,6 +65,14 @@ public class TrainingProgrammeScheduleWeek extends AuditEntity {
 	@JsonView(value = { Views.Base.class })
 	private Double totalDuration;
 
+	@Column(name = "recommended_session")
+	@Builder.Default
+	private Integer recommendedSession = 0;
+
+	@Column(name = "recommended_duration")
+	@Builder.Default
+	private Integer recommendedDuration = 0;
+
 	public Long getTotalNumberOfWorkouts() {
 		return getDays().stream().filter(d -> d.getRestDay() != true && Objects.nonNull(d))
 				.flatMap(d -> d.getTimeSlots().stream()).count();

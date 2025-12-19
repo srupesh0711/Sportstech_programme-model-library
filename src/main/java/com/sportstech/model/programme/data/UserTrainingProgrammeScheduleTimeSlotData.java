@@ -54,4 +54,9 @@ public class UserTrainingProgrammeScheduleTimeSlotData extends AuditEntity {
 	@JsonView(value = { Views.Base.class })
 	private String status = "LOCKED";
 
+	@Column(name = "workout_feedback_score")
+	@Builder.Default
+	@JsonView(value = { Views.Base.class })
+	private Integer workouFeedbackScore = 0;
+
 }

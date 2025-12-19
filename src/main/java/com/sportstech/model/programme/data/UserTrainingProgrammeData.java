@@ -79,6 +79,25 @@ public class UserTrainingProgrammeData extends AuditEntity {
 	@JsonView(value = { Views.Base.class })
 	private String feedbackMotivation;
 
+	@Column(name = "is_week_feedback_pending")
+	@Builder.Default
+	@JsonView(value = { Views.Base.class })
+	private Boolean isWeekFeedbackPending = false;
+
+	@Column(name = "pending_feedback_workout_id")
+	@JsonView(value = { Views.Base.class })
+	private Long pendingFeedbackWorkoutId;
+
+	@Column(name = "total_workouts")
+	@JsonView(value = { Views.Base.class })
+	@Builder.Default
+	private Integer totalWorkouts = 0;
+
+	@Column(name = "avg_score")
+	@JsonView(value = { Views.Base.class })
+	@Builder.Default
+	private Double avgScore = 0d;
+
 	@Builder.Default
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	@JoinColumn(name = "user_training_programme_data_id")
