@@ -77,6 +77,10 @@ public class UserTrainingProgrammeScheduleWeekData extends AuditEntity {
 	@JsonView(value = { Views.Base.class })
 	private List<UserTrainingProgrammeScheduleDayData> dayData = new ArrayList<>();
 
+	@Column(name = "recommendation_accepted")
+	@Builder.Default
+	private boolean recommendationAccepted = true;
+
 	public boolean isCompleted() {
 		return CollectionUtils.isEmpty(getDayData().stream().filter(day -> StringUtils.equals("COMPLETED", day.getStatus()))
 				.collect(Collectors.toList()));

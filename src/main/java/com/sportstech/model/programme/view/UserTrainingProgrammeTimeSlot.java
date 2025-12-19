@@ -2,12 +2,15 @@ package com.sportstech.model.programme.view;
 
 import com.sportstech.model.common.AuditEntity;
 import com.sportstech.model.workout.Workout;
+import com.sportstech.model.workout.move.MoveWorkoutConfig;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -43,5 +46,9 @@ public class UserTrainingProgrammeTimeSlot extends AuditEntity {
 
 	@Column(name = "time_slot_id")
 	private Long timeSlotId;
+
+	@OneToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "move_workout_config_id", referencedColumnName = "id")
+	private MoveWorkoutConfig moveWorkoutConfig;
 
 }

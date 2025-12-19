@@ -63,6 +63,10 @@ public class UserTrainingProgrammeWeek extends AuditEntity {
 	@JsonView(value = { Views.Base.class })
 	private Double totalDuration;
 
+	@Transient
+	@JsonView(value = { Views.Base.class })
+	private Long totalMoveDuration;
+
 	public Long getTotalNumberOfWorkouts() {
 		return getDays().stream().filter(d -> d.getRestDay() != true).flatMap(d -> d.getTimeSlots().stream()).count();
 	}
@@ -76,6 +80,17 @@ public class UserTrainingProgrammeWeek extends AuditEntity {
 				.map(workout -> workout.getDuration()).mapToLong(Long::longValue).sum();
 
 		return durationInSeconds;
+	}
+
+	public Long getTotalMoveDuration() {
+		List<UserTrainingProgrammeTimeSlot> timeSlots = getDays().stream().filter(day -> !day.getRestDay())
+				.flatMap(day -> day.getTimeSlots().stream().filter(ts -> "WORKOUT".equals(ts.getActivityType())))
+				.collect(Collectors.toList());
+
+		Long totalMoveDurationInMinutes = timeSlots.stream().map(ts -> ts.getMoveWorkoutConfig()).filter(Objects::nonNull)
+				.map(config -> config.getTotalDurationMin()).mapToLong(Long::longValue).sum();
+
+		return totalMoveDurationInMinutes;
 	}
 
 }
