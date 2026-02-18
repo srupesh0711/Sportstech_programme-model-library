@@ -59,4 +59,9 @@ public class UserTrainingProgrammeScheduleTimeSlotData extends AuditEntity {
 	@JsonView(value = { Views.Base.class })
 	private Integer workouFeedbackScore = 0;
 
+	@Builder.Default
+	@Column(name = "adherence_percentage")
+	@JsonView(value = { Views.Base.class })
+	private Double adherencePercentage = 0.0;
+
 }
