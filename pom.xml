@@ -10,16 +10,16 @@
 	</parent>
 	<groupId>com.sportstech</groupId>
 	<artifactId>programme-model-library</artifactId>
-	<version>0.0.16</version>
+	<version>0.0.17-SNAPSHOT-1</version>
 	<name>programme-model-library</name>
 	<description>Library for training programmes.</description>
 	<properties>
 		<java.version>17</java.version>
-		<stl-config.version>0.0.49</stl-config.version>
+		<stl-config.version>0.0.51-SNAPSHOT-1</stl-config.version>
 		<common-model-library.version>0.0.18</common-model-library.version>
 		<equipment-model-library.version>0.0.13</equipment-model-library.version>
         <user-model-library.version>0.0.46</user-model-library.version>
-		<workout-model-library.version>0.0.41</workout-model-library.version>
+		<workout-model-library.version>0.0.42-SNAPSHOT-1</workout-model-library.version>
 	</properties>
 	<dependencies>
 		<dependency>
